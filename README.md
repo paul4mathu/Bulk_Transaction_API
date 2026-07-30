@@ -36,7 +36,9 @@ POST /api/transactions/bulk/
 
 ### Request body
 {
+  
   "accounts": [
+  
     {
       "name": "John Mwangi",
       "account_number": "KE001234",
@@ -52,12 +54,17 @@ POST /api/transactions/bulk/
   ]
 }
 
-success message:Transaction Successful and the number of transactions created will be displayed
+
+success message:
+Transaction Successful and the number of transactions created will be displayed
 
 To test:
 run: Python manage.py test
+
 rejects invalid transaction_types and shows successful bulk creation
 
 design:
+
 amount- uses DecimalField - to avoid floating point rounding errors.
+
 validation happens through the nested DRF serializer.
