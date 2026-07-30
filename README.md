@@ -34,25 +34,24 @@ all in a single API call.
 
 POST /api/transactions/bulk/
 
-### Request body
-{
-  
-  "accounts": [
-  
-    {
-      "name": "John Mwangi",
-      "account_number": "KE001234",
-      "transactions": [
+Request body:
+
+    {  
+      "accounts":[
         {
-          "reference": "TXN-001",
-          "amount": "1500.00",
-          "transaction_type": "credit",
-          "description": "Salary payment"
+          "name": "John Mwangi",
+          "account_number": "KE001234",
+          "transactions": [
+            {
+              "reference": "TXN-001",
+              "amount": "1500.00",
+              "transaction_type": "credit",
+              "description": "Salary payment"
+            }
+          ]
         }
       ]
     }
-  ]
-}
 
 
 success message:
@@ -63,7 +62,7 @@ run: Python manage.py test
 
 rejects invalid transaction_types and shows successful bulk creation
 
-design:
+Design:
 
 amount- uses DecimalField - to avoid floating point rounding errors.
 
